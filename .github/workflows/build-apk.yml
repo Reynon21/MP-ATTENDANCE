@@ -70,7 +70,7 @@ jobs:
             "appName": "MAGENTA PREDATORS ATTENDANCE 2.2",
             "webDir": "www",
             "server": {
-              "url": "https://reynon21.github.io/YOUR-ATTENDANCE-REPO-NAME/",
+              "url": "https://reynon21.github.io/MP-ATTENDANCE/",
               "cleartext": false
             }
           }
