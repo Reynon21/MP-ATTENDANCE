@@ -27,6 +27,7 @@ jobs:
 
       - name: Setup Android & Capacitor
         run: |
+          rm -rf www
           mkdir -p www
           if [ -f "MP-attendance-direct-firebase(2).html" ]; then
             cp "MP-attendance-direct-firebase(2).html" www/index.html
@@ -54,14 +55,33 @@ jobs:
           cat << 'EOF' > package.json
           {
             "name": "magenta-predators-attendance-v2-2",
-            "version": "2.2.0",
+            "version": "2.2.1",
             "private": true
           }
           EOF
 
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
           npx cap init "MAGENTA PREDATORS ATTENDANCE 2.2" "com.magentapredators.attendance.v22" --web-dir www
+
+          # Auto-update: load live GitHub Pages URL directly
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.magentapredators.attendance.v22",
+            "appName": "MAGENTA PREDATORS ATTENDANCE 2.2",
+            "webDir": "www",
+            "server": {
+              "url": "https://reynon21.github.io/YOUR-ATTENDANCE-REPO-NAME/",
+              "cleartext": false
+            }
+          }
+          EOF
+
           npx cap add android
+
+          # Set actual Android APK versionCode and versionName
+          sed -i 's/versionCode [0-9]\+/versionCode 221/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "2.2.1"/' android/app/build.gradle
+
           npx cap sync android
 
       - name: Apply Custom App Icon
@@ -119,5 +139,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Magenta-Predators-Attendance-2.2-APK
+          name: Magenta-Predators-Attendance-2.2.1-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
